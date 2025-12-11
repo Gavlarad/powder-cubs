@@ -1,0 +1,546 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const valueProps = [
+  {
+    icon: '👨‍👩‍👧‍👦',
+    title: 'The Only Family-Focused Guide',
+    description: 'Specifically designed for families exploring Japanese Ski Resorts.'
+  },
+  {
+    icon: '🎿',
+    title: 'Real Experience on the Ground',
+    description: 'Comprehensive reviews from families with real experience on the ground.'
+  },
+  {
+    icon: '🔍',
+    title: 'Obsessively Researched',
+    description: "Detailed insights you won't find anywhere else and tips to make skiing with family easy."
+  }
+];
+
+const featuredResorts = [
+  {
+    slug: 'niseko-village',
+    name: 'Niseko Village',
+    image: '/images/resorts/niseko.jpg',
+    badge: 'Powder Cubs Visited',
+    badgeType: 'visited',
+    category: 'FAMILY FRIENDLY AMENITIES',
+    description: "Perfect powder and excellent kids' facilities make this our top pick for families."
+  },
+  {
+    slug: 'hakuba-valley',
+    name: 'Hakuba Valley',
+    image: '/images/resorts/hakuba.jpg',
+    badge: 'Community Reviewed',
+    badgeType: 'community',
+    category: 'VARIETY OF TERRAIN',
+    description: 'Multiple resorts in one valley - something for every family member to enjoy.'
+  },
+  {
+    slug: 'rusutsu-resort',
+    name: 'Rusutsu Resort',
+    image: '/images/resorts/rusutsu.jpg',
+    badge: 'Powder Cubs Reviewed',
+    badgeType: 'reviewed',
+    category: 'VARIETY OF TERRAIN',
+    description: 'Great for beginners with gentle slopes and fantastic snow quality.'
+  }
+];
+
+const categories = [
+  { icon: '👶', label: 'For Toddlers', href: '/top-picks/toddlers' },
+  { icon: '🧒', label: 'Teen-Friendly', href: '/top-picks/teens' },
+  { icon: '⛷️', label: 'Ski Schools', href: '/top-picks/ski-schools' },
+  { icon: '🏔️', label: 'Beginners', href: '/top-picks/beginners' },
+  { icon: '💎', label: 'Advanced', href: '/top-picks/advanced' },
+  { icon: '💰', label: 'Budget', href: '/top-picks/budget' }
+];
+
+const guides = [
+  { icon: '✈️', title: 'Getting There', description: 'Best flight routes, airport transfers, and family-friendly travel tips for the journey to Japan.', href: '/guides/getting-there' },
+  { icon: '🏨', title: 'Where to Stay', description: 'Family-friendly accommodation options, from ski-in/ski-out hotels to traditional ryokans.', href: '/guides/accommodation' },
+  { icon: '🍜', title: 'Family Dining', description: 'Kid-friendly restaurants, on-mountain dining, and navigating Japanese food culture with children.', href: '/guides/dining' },
+  { icon: '🎿', title: 'Gear & Equipment', description: 'What to pack, what to rent, and where to find quality gear that fits Australian kids.', href: '/guides/gear' },
+  { icon: '🗾', title: 'Language & Culture', description: 'Essential phrases, cultural etiquette, and making connections with Japanese families on the slopes.', href: '/guides/culture' },
+  { icon: '📅', title: 'Trip Planning', description: 'Sample itineraries, budgeting worksheets, and timing your visit for the best family experience.', href: '/guides/planning' }
+];
+---
+
+<Layout title="Powder Cubs | Family Guide to Japan Ski Resorts">
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-bg">
+      <img src="/images/heroes/home-hero.png" alt="" />
+    </div>
+    <div class="hero-content">
+      <div class="hero-card">
+        <h1>Little Cubs, Big Mountains</h1>
+        <p>Discover Japan's most family-friendly ski resorts through honest reviews and real experiences from Australian and New Zealand families who've been there.</p>
+        <a href="/resorts" class="btn btn-primary">Explore Resorts</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Value Props -->
+  <section class="value-props">
+    <div class="container">
+      <div class="value-props-grid">
+        {valueProps.map(prop => (
+          <div class="value-prop">
+            <span class="value-prop-icon">{prop.icon}</span>
+            <h3>{prop.title}</h3>
+            <p>{prop.description}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Resorts -->
+  <section class="featured-resorts">
+    <div class="container">
+      <h2>Recently Reviewed Resorts</h2>
+      <div class="resort-grid">
+        {featuredResorts.map(resort => (
+          <a href={`/resorts/${resort.slug}`} class="resort-card">
+            <div class="resort-image">
+              <div class="resort-image-placeholder"></div>
+              <span class={`resort-badge ${resort.badgeType}`}>{resort.badge}</span>
+            </div>
+            <div class="resort-content">
+              <span class="resort-category">Best for: {resort.category}</span>
+              <h3>{resort.name}</h3>
+              <p>{resort.description}</p>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Find Your Perfect Location -->
+  <section class="categories-section">
+    <div class="categories-bg">
+      <img src="/images/heroes/home-secondary.png" alt="" />
+    </div>
+    <div class="container">
+      <div class="categories-content">
+        <h2>Find your perfect location</h2>
+        <p>Hand picked recommendation to meet every need.</p>
+        <div class="categories-grid">
+          {categories.map(cat => (
+            <a href={cat.href} class="category-item">
+              <span class="category-icon">{cat.icon}</span>
+              <span class="category-label">{cat.label}</span>
+            </a>
+          ))}
+        </div>
+        <a href="/top-picks" class="btn btn-primary">View Our Top Picks</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Planning Guides -->
+  <section class="guides-section">
+    <div class="container">
+      <div class="guides-header">
+        <h2>Our Planning Guides Make Japan Skiing Easy for Your Family</h2>
+        <p>From flight bookings to slope etiquette, we've got the insider knowledge to turn your Japan ski dream into a stress-free reality.</p>
+      </div>
+      <div class="guides-grid">
+        {guides.map(guide => (
+          <a href={guide.href} class="guide-card">
+            <span class="guide-icon">{guide.icon}</span>
+            <h3>{guide.title}</h3>
+            <p>{guide.description}</p>
+            <span class="guide-link">Read Guide &rarr;</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Blog CTA -->
+  <section class="blog-cta">
+    <div class="container">
+      <h2>Dive Deeper Into Our Blog</h2>
+      <p>Discover insider tips from families who've explored Japan's ski mountains.</p>
+      <a href="/blog" class="btn btn-primary">View Our Blog</a>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  /* Hero */
+  .hero {
+    position: relative;
+    min-height: 500px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+
+  .hero-bg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 1;
+    padding: var(--space-8);
+  }
+
+  .hero-card {
+    background: rgba(30, 58, 95, 0.9);
+    color: var(--white);
+    padding: var(--space-10);
+    border-radius: var(--radius-xl);
+    max-width: 480px;
+    text-align: center;
+  }
+
+  .hero-card h1 {
+    color: var(--white);
+    font-size: var(--text-4xl);
+    margin-bottom: var(--space-4);
+  }
+
+  .hero-card p {
+    font-size: var(--text-sm);
+    opacity: 0.9;
+    margin-bottom: var(--space-6);
+    line-height: 1.7;
+  }
+
+  /* Value Props */
+  .value-props {
+    padding: var(--space-16) 0;
+    background: var(--white);
+  }
+
+  .value-props-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-8);
+    text-align: center;
+  }
+
+  .value-prop-icon {
+    display: block;
+    font-size: 2.5rem;
+    margin-bottom: var(--space-4);
+  }
+
+  .value-prop h3 {
+    font-size: var(--text-base);
+    margin-bottom: var(--space-2);
+  }
+
+  .value-prop p {
+    font-size: var(--text-sm);
+    color: var(--gray-600);
+    margin: 0;
+  }
+
+  /* Featured Resorts */
+  .featured-resorts {
+    padding: var(--space-16) 0;
+    background: var(--white);
+  }
+
+  .featured-resorts h2 {
+    text-align: center;
+    margin-bottom: var(--space-10);
+  }
+
+  .resort-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-6);
+  }
+
+  .resort-card {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .resort-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .resort-image {
+    position: relative;
+    height: 180px;
+    background: var(--sky);
+  }
+
+  .resort-image-placeholder {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, var(--sky) 0%, var(--sky-dark) 100%);
+  }
+
+  .resort-badge {
+    position: absolute;
+    bottom: var(--space-3);
+    left: var(--space-3);
+    font-size: var(--text-xs);
+    font-weight: 500;
+    padding: var(--space-1) var(--space-3);
+    border-radius: var(--radius-sm);
+  }
+
+  .resort-badge.visited {
+    background: var(--navy);
+    color: var(--white);
+  }
+
+  .resort-badge.reviewed {
+    background: var(--coral);
+    color: var(--white);
+  }
+
+  .resort-badge.community {
+    background: var(--white);
+    color: var(--navy);
+    border: 1px solid var(--gray-200);
+  }
+
+  .resort-content {
+    padding: var(--space-4);
+  }
+
+  .resort-category {
+    font-size: var(--text-xs);
+    font-weight: 600;
+    color: var(--coral);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .resort-content h3 {
+    font-size: var(--text-lg);
+    margin: var(--space-2) 0;
+  }
+
+  .resort-content p {
+    font-size: var(--text-sm);
+    color: var(--gray-600);
+    margin: 0;
+    line-height: 1.6;
+  }
+
+  /* Categories Section */
+  .categories-section {
+    position: relative;
+    padding: var(--space-20) 0;
+    overflow: hidden;
+  }
+
+  .categories-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+
+  .categories-bg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .categories-content {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .categories-content h2 {
+    margin-bottom: var(--space-2);
+  }
+
+  .categories-content > p {
+    color: var(--gray-600);
+    margin-bottom: var(--space-10);
+  }
+
+  .categories-grid {
+    display: flex;
+    justify-content: center;
+    gap: var(--space-8);
+    margin-bottom: var(--space-8);
+  }
+
+  .category-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-2);
+    text-decoration: none;
+    color: var(--navy);
+    transition: transform 0.2s;
+  }
+
+  .category-item:hover {
+    transform: translateY(-4px);
+  }
+
+  .category-icon {
+    width: 64px;
+    height: 64px;
+    background: var(--white);
+    border-radius: var(--radius-xl);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    box-shadow: var(--shadow-md);
+  }
+
+  .category-label {
+    font-size: var(--text-sm);
+    font-weight: 500;
+  }
+
+  /* Guides Section */
+  .guides-section {
+    padding: var(--space-16) 0;
+    background: var(--white);
+  }
+
+  .guides-header {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto var(--space-12);
+  }
+
+  .guides-header p {
+    color: var(--gray-600);
+  }
+
+  .guides-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-6);
+  }
+
+  .guide-card {
+    padding: var(--space-6);
+    background: var(--white);
+    border: 1px solid var(--gray-100);
+    border-radius: var(--radius-lg);
+    text-decoration: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .guide-card:hover {
+    border-color: var(--coral);
+    box-shadow: var(--shadow-md);
+  }
+
+  .guide-icon {
+    font-size: 1.5rem;
+    margin-bottom: var(--space-4);
+    width: 48px;
+    height: 48px;
+    background: var(--sky);
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .guide-card h3 {
+    font-size: var(--text-base);
+    margin-bottom: var(--space-2);
+  }
+
+  .guide-card p {
+    font-size: var(--text-sm);
+    color: var(--gray-600);
+    margin-bottom: var(--space-4);
+    line-height: 1.6;
+  }
+
+  .guide-link {
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--coral);
+  }
+
+  /* Blog CTA */
+  .blog-cta {
+    padding: var(--space-16) 0;
+    background: var(--sky);
+    text-align: center;
+  }
+
+  .blog-cta h2 {
+    margin-bottom: var(--space-2);
+  }
+
+  .blog-cta p {
+    color: var(--gray-600);
+    margin-bottom: var(--space-6);
+  }
+
+  /* Responsive */
+  @media (max-width: 1024px) {
+    .resort-grid,
+    .guides-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 768px) {
+    .hero {
+      min-height: 400px;
+    }
+
+    .hero-card {
+      padding: var(--space-6);
+    }
+
+    .hero-card h1 {
+      font-size: var(--text-2xl);
+    }
+
+    .value-props-grid {
+      grid-template-columns: 1fr;
+      gap: var(--space-6);
+    }
+
+    .resort-grid,
+    .guides-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .categories-grid {
+      flex-wrap: wrap;
+      gap: var(--space-4);
+    }
+
+    .category-icon {
+      width: 56px;
+      height: 56px;
+    }
+  }
+</style>

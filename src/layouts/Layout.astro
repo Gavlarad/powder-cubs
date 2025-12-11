@@ -1,0 +1,275 @@
+---
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = "Australia & New Zealand's trusted family guide to Japan ski resorts" } = Astro.props;
+
+const navLinks = [
+  { href: '/resorts', label: 'Resorts' },
+  { href: '/top-picks', label: 'Top Picks' },
+  { href: '/guides', label: 'Planning Guides' },
+  { href: '/blog', label: 'Blog' },
+  { href: '/about', label: 'About' },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <header class="header">
+      <div class="header-container">
+        <a href="/" class="logo">
+          <span class="logo-icon">🐻</span>
+          <span class="logo-text">Powder Cubs</span>
+        </a>
+
+        <nav class="nav">
+          {navLinks.map(link => (
+            <a href={link.href} class="nav-link">{link.label}</a>
+          ))}
+        </nav>
+
+        <button class="search-btn" aria-label="Search">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="M21 21l-4.35-4.35"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="footer">
+      <div class="footer-container">
+        <div class="footer-brand">
+          <a href="/" class="logo">
+            <span class="logo-icon">🐻</span>
+            <span class="logo-text">Powder Cubs</span>
+          </a>
+          <p class="footer-tagline">Australia & New Zealand's trusted family guide to Japan ski resorts.</p>
+        </div>
+
+        <div class="footer-links">
+          <div class="footer-column">
+            <h4>Explore</h4>
+            <a href="/resorts">All Resorts</a>
+            <a href="/guides">Planning Guides</a>
+            <a href="/blog">Our Blog</a>
+          </div>
+
+          <div class="footer-column">
+            <h4>Community</h4>
+            <a href="/share">Share Your Story</a>
+            <a href="/stories">Member Stories</a>
+            <a href="/contact">Contact Us</a>
+          </div>
+
+          <div class="footer-column">
+            <h4>About</h4>
+            <a href="/about">Our Story</a>
+            <a href="/privacy">Privacy Policy</a>
+            <a href="/terms">Terms of Service</a>
+          </div>
+        </div>
+
+        <div class="footer-bear">
+          <img src="/images/bear.svg" alt="" aria-hidden="true" />
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; {new Date().getFullYear()} Powder Cubs. Information provided for guidance only. Always verify current conditions and policies with resorts directly.</p>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style is:global>
+  @import '../styles/global.css';
+</style>
+
+<style>
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--white);
+    border-bottom: 1px solid var(--gray-100);
+  }
+
+  .header-container {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 var(--space-6);
+    height: var(--header-height);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    text-decoration: none;
+    color: var(--navy);
+  }
+
+  .logo-icon {
+    font-size: 1.5rem;
+  }
+
+  .logo-text {
+    font-family: var(--font-heading);
+    font-size: var(--text-lg);
+    font-weight: 600;
+  }
+
+  .nav {
+    display: flex;
+    align-items: center;
+    gap: var(--space-8);
+  }
+
+  .nav-link {
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--gray-600);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-link:hover {
+    color: var(--navy);
+  }
+
+  .search-btn {
+    background: none;
+    border: none;
+    padding: var(--space-2);
+    cursor: pointer;
+    color: var(--gray-500);
+    transition: color 0.2s;
+  }
+
+  .search-btn:hover {
+    color: var(--navy);
+  }
+
+  main {
+    min-height: calc(100vh - var(--header-height));
+  }
+
+  /* Footer */
+  .footer {
+    background: var(--navy);
+    color: var(--white);
+    padding: var(--space-16) 0 var(--space-8);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .footer-container {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 var(--space-6);
+    display: grid;
+    grid-template-columns: 1.5fr 2fr auto;
+    gap: var(--space-12);
+  }
+
+  .footer .logo {
+    color: var(--white);
+    margin-bottom: var(--space-4);
+  }
+
+  .footer-tagline {
+    font-size: var(--text-sm);
+    color: var(--gray-400);
+    max-width: 240px;
+    margin: 0;
+  }
+
+  .footer-links {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-8);
+  }
+
+  .footer-column h4 {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: var(--space-4);
+  }
+
+  .footer-column a {
+    display: block;
+    font-size: var(--text-sm);
+    color: var(--gray-400);
+    margin-bottom: var(--space-2);
+    transition: color 0.2s;
+  }
+
+  .footer-column a:hover {
+    color: var(--white);
+  }
+
+  .footer-bear {
+    width: 120px;
+    opacity: 0.3;
+  }
+
+  .footer-bear img {
+    width: 100%;
+    height: auto;
+  }
+
+  .footer-bottom {
+    max-width: var(--max-width);
+    margin: var(--space-12) auto 0;
+    padding: var(--space-6) var(--space-6) 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .footer-bottom p {
+    font-size: var(--text-xs);
+    color: var(--gray-500);
+    margin: 0;
+  }
+
+  /* Mobile nav */
+  @media (max-width: 768px) {
+    .nav {
+      display: none;
+    }
+
+    .footer-container {
+      grid-template-columns: 1fr;
+      gap: var(--space-8);
+    }
+
+    .footer-links {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .footer-bear {
+      display: none;
+    }
+  }
+</style>
