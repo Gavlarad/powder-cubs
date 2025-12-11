@@ -3,17 +3,17 @@ import Layout from '../layouts/Layout.astro';
 
 const valueProps = [
   {
-    icon: '👨‍👩‍👧‍👦',
+    icon: '/images/icons/family.svg',
     title: 'The Only Family-Focused Guide',
     description: 'Specifically designed for families exploring Japanese Ski Resorts.'
   },
   {
-    icon: '🎿',
+    icon: '/images/icons/experience.svg',
     title: 'Real Experience on the Ground',
     description: 'Comprehensive reviews from families with real experience on the ground.'
   },
   {
-    icon: '🔍',
+    icon: '/images/icons/researched.svg',
     title: 'Obsessively Researched',
     description: "Detailed insights you won't find anywhere else and tips to make skiing with family easy."
   }
@@ -50,21 +50,21 @@ const featuredResorts = [
 ];
 
 const categories = [
-  { icon: '👶', label: 'For Toddlers', href: '/top-picks/toddlers' },
-  { icon: '🧒', label: 'Teen-Friendly', href: '/top-picks/teens' },
-  { icon: '⛷️', label: 'Ski Schools', href: '/top-picks/ski-schools' },
-  { icon: '🏔️', label: 'Beginners', href: '/top-picks/beginners' },
-  { icon: '💎', label: 'Advanced', href: '/top-picks/advanced' },
-  { icon: '💰', label: 'Budget', href: '/top-picks/budget' }
+  { icon: '/images/icons/toddlers.svg', label: 'For Toddlers', href: '/top-picks/toddlers' },
+  { icon: '/images/icons/teens.svg', label: 'Teen-Friendly', href: '/top-picks/teens' },
+  { icon: '/images/icons/ski-schools.svg', label: 'Ski Schools', href: '/top-picks/ski-schools' },
+  { icon: '/images/icons/beginners.svg', label: 'Beginners', href: '/top-picks/beginners' },
+  { icon: '/images/icons/advanced.svg', label: 'Advanced', href: '/top-picks/advanced' },
+  { icon: '/images/icons/budget.svg', label: 'Budget', href: '/top-picks/budget' }
 ];
 
 const guides = [
-  { icon: '✈️', title: 'Getting There', description: 'Best flight routes, airport transfers, and family-friendly travel tips for the journey to Japan.', href: '/guides/getting-there' },
-  { icon: '🏨', title: 'Where to Stay', description: 'Family-friendly accommodation options, from ski-in/ski-out hotels to traditional ryokans.', href: '/guides/accommodation' },
-  { icon: '🍜', title: 'Family Dining', description: 'Kid-friendly restaurants, on-mountain dining, and navigating Japanese food culture with children.', href: '/guides/dining' },
-  { icon: '🎿', title: 'Gear & Equipment', description: 'What to pack, what to rent, and where to find quality gear that fits Australian kids.', href: '/guides/gear' },
-  { icon: '🗾', title: 'Language & Culture', description: 'Essential phrases, cultural etiquette, and making connections with Japanese families on the slopes.', href: '/guides/culture' },
-  { icon: '📅', title: 'Trip Planning', description: 'Sample itineraries, budgeting worksheets, and timing your visit for the best family experience.', href: '/guides/planning' }
+  { icon: '/images/icons/travel.svg', title: 'Getting There', description: 'Best flight routes, airport transfers, and family-friendly travel tips for the journey to Japan.', href: '/guides/getting-there' },
+  { icon: '/images/icons/stay.svg', title: 'Where to Stay', description: 'Family-friendly accommodation options, from ski-in/ski-out hotels to traditional ryokans.', href: '/guides/accommodation' },
+  { icon: '/images/icons/dining.svg', title: 'Family Dining', description: 'Kid-friendly restaurants, on-mountain dining, and navigating Japanese food culture with children.', href: '/guides/dining' },
+  { icon: '/images/icons/gear.svg', title: 'Gear & Equipment', description: 'What to pack, what to rent, and where to find quality gear that fits Australian kids.', href: '/guides/gear' },
+  { icon: '/images/icons/culture.svg', title: 'Language & Culture', description: 'Essential phrases, cultural etiquette, and making connections with Japanese families on the slopes.', href: '/guides/culture' },
+  { icon: '/images/icons/planning.svg', title: 'Trip Planning', description: 'Sample itineraries, budgeting worksheets, and timing your visit for the best family experience.', href: '/guides/planning' }
 ];
 ---
 
@@ -89,7 +89,7 @@ const guides = [
       <div class="value-props-grid">
         {valueProps.map(prop => (
           <div class="value-prop">
-            <span class="value-prop-icon">{prop.icon}</span>
+            <img src={prop.icon} alt="" class="value-prop-icon" />
             <h3>{prop.title}</h3>
             <p>{prop.description}</p>
           </div>
@@ -132,7 +132,9 @@ const guides = [
         <div class="categories-grid">
           {categories.map(cat => (
             <a href={cat.href} class="category-item">
-              <span class="category-icon">{cat.icon}</span>
+              <span class="category-icon">
+                <img src={cat.icon} alt="" />
+              </span>
               <span class="category-label">{cat.label}</span>
             </a>
           ))}
@@ -152,7 +154,9 @@ const guides = [
       <div class="guides-grid">
         {guides.map(guide => (
           <a href={guide.href} class="guide-card">
-            <span class="guide-icon">{guide.icon}</span>
+            <span class="guide-icon">
+              <img src={guide.icon} alt="" />
+            </span>
             <h3>{guide.title}</h3>
             <p>{guide.description}</p>
             <span class="guide-link">Read Guide &rarr;</span>
@@ -238,8 +242,9 @@ const guides = [
 
   .value-prop-icon {
     display: block;
-    font-size: 2.5rem;
-    margin-bottom: var(--space-4);
+    width: 56px;
+    height: 56px;
+    margin: 0 auto var(--space-4);
   }
 
   .value-prop h3 {
@@ -363,6 +368,7 @@ const guides = [
     width: 100%;
     height: 100%;
     object-fit: cover;
+    opacity: 0.4;
   }
 
   .categories-content {
@@ -374,6 +380,7 @@ const guides = [
   }
 
   .categories-content h2 {
+    font-size: var(--text-4xl);
     margin-bottom: var(--space-2);
   }
 
@@ -385,15 +392,15 @@ const guides = [
   .categories-grid {
     display: flex;
     justify-content: center;
-    gap: var(--space-8);
-    margin-bottom: var(--space-8);
+    gap: var(--space-10);
+    margin-bottom: var(--space-10);
   }
 
   .category-item {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: var(--space-2);
+    gap: var(--space-3);
     text-decoration: none;
     color: var(--navy);
     transition: transform 0.2s;
@@ -404,19 +411,23 @@ const guides = [
   }
 
   .category-icon {
-    width: 64px;
-    height: 64px;
+    width: 100px;
+    height: 100px;
     background: var(--white);
     border-radius: var(--radius-xl);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.5rem;
-    box-shadow: var(--shadow-md);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .category-icon img {
+    width: 48px;
+    height: 48px;
   }
 
   .category-label {
-    font-size: var(--text-sm);
+    font-size: var(--text-base);
     font-weight: 500;
   }
 
@@ -457,7 +468,6 @@ const guides = [
   }
 
   .guide-icon {
-    font-size: 1.5rem;
     margin-bottom: var(--space-4);
     width: 48px;
     height: 48px;
@@ -466,6 +476,11 @@ const guides = [
     display: flex;
     align-items: center;
     justify-content: center;
+  }
+
+  .guide-icon img {
+    width: 24px;
+    height: 24px;
   }
 
   .guide-card h3 {
@@ -539,8 +554,13 @@ const guides = [
     }
 
     .category-icon {
-      width: 56px;
-      height: 56px;
+      width: 80px;
+      height: 80px;
+    }
+
+    .category-icon img {
+      width: 40px;
+      height: 40px;
     }
   }
 </style>

@@ -31,8 +31,7 @@ const navLinks = [
     <header class="header">
       <div class="header-container">
         <a href="/" class="logo">
-          <span class="logo-icon">🐻</span>
-          <span class="logo-text">Powder Cubs</span>
+          <img src="/images/logo.svg" alt="Powder Cubs" class="logo-img" />
         </a>
 
         <nav class="nav">
@@ -58,8 +57,7 @@ const navLinks = [
       <div class="footer-container">
         <div class="footer-brand">
           <a href="/" class="logo">
-            <span class="logo-icon">🐻</span>
-            <span class="logo-text">Powder Cubs</span>
+            <img src="/images/logo.svg" alt="Powder Cubs" class="logo-img footer-logo" />
           </a>
           <p class="footer-tagline">Australia & New Zealand's trusted family guide to Japan ski resorts.</p>
         </div>
@@ -125,19 +123,16 @@ const navLinks = [
   .logo {
     display: flex;
     align-items: center;
-    gap: var(--space-2);
     text-decoration: none;
-    color: var(--navy);
   }
 
-  .logo-icon {
-    font-size: 1.5rem;
+  .logo-img {
+    height: 36px;
+    width: auto;
   }
 
-  .logo-text {
-    font-family: var(--font-heading);
-    font-size: var(--text-lg);
-    font-weight: 600;
+  .footer-logo {
+    filter: brightness(0) invert(1);
   }
 
   .nav {
@@ -194,7 +189,6 @@ const navLinks = [
   }
 
   .footer .logo {
-    color: var(--white);
     margin-bottom: var(--space-4);
   }
 
