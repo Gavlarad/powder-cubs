@@ -1,0 +1,263 @@
+[
+  {
+    "slug": "niseko-united",
+    "name": "Niseko United",
+    "location": "Hokkaido",
+    "region": "hokkaido",
+    "rating": 4.8,
+    "badge": "visited",
+    "terrain": {
+      "beginner": 40,
+      "kids": 60,
+      "english": 90
+    },
+    "description": "World-class powder with excellent family facilities and English-speaking staff throughout.",
+    "fullDescription": "Niseko United stands out as Japan's premier toddler-friendly resort with exceptional Kids Paradise childcare center. The dedicated family zones and English-speaking staff make this the easiest introduction to Japanese skiing for families. Their indoor playground connects directly to the childcare center, and the gentle magic carpet area is separate from main slopes.",
+    "features": ["english-school", "kids-club", "onsen"],
+    "ageGroups": ["4-8", "9-12", "13+"],
+    "budget": 4,
+    "mountainType": "mixed",
+    "lastUpdated": "2025-01-15",
+    "stats": {
+      "distanceFromAirport": "2.5 hours",
+      "childcareFrom": "6 months",
+      "englishSupport": "High",
+      "selfContained": "Yes"
+    },
+    "whatsGreat": [
+      "Childcare from 6 months with English support",
+      "Indoor playground connected to childcare",
+      "Family-only magic carpet area",
+      "On-site accommodation with kitchen facilities"
+    ],
+    "considerThis": [
+      "Higher cost than other resorts",
+      "Can be crowded during peak times"
+    ],
+    "quote": "Niseko is perfect for families with toddlers who want premium facilities and don't mind paying extra for peace of mind and English support."
+  },
+  {
+    "slug": "rusutsu-resort",
+    "name": "Rusutsu Resort",
+    "location": "Hokkaido",
+    "region": "hokkaido",
+    "rating": 4.7,
+    "badge": "visited",
+    "terrain": {
+      "beginner": 60,
+      "kids": 70,
+      "english": 85
+    },
+    "description": "Japan's premier toddler-friendly resort with exceptional Kids Paradise childcare center accepting children from 6 months old.",
+    "fullDescription": "Rusutsu stands out as Japan's premier toddler-friendly resort with its exceptional Kids Paradise childcare center accepting children from 6 months old. The dedicated family zones and English-speaking staff make this the easiest introduction to Japanese skiing for families. Their indoor playground connects directly to the childcare center, and the gentle magic carpet area is separate from main slopes.",
+    "features": ["english-school", "kids-club", "onsen"],
+    "ageGroups": ["0-3", "4-8"],
+    "budget": 4,
+    "mountainType": "beginner",
+    "lastUpdated": "2025-01-15",
+    "stats": {
+      "distanceFromAirport": "2.5 hours",
+      "childcareFrom": "6 months",
+      "englishSupport": "High",
+      "selfContained": "Yes"
+    },
+    "whatsGreat": [
+      "Childcare from 6 months with English support",
+      "Indoor playground connected to childcare",
+      "Family-only magic carpet area",
+      "On-site accommodation with kitchen facilities"
+    ],
+    "considerThis": [
+      "Higher cost than other resorts",
+      "Can be crowded during peak times"
+    ],
+    "quote": "Rusutsu is perfect for families with toddlers who want premium facilities and don't mind paying extra for peace of mind and English support."
+  },
+  {
+    "slug": "hakuba-happo-one",
+    "name": "Hakuba Happo-One",
+    "location": "Nagano",
+    "region": "nagano",
+    "rating": 4.6,
+    "badge": "reviewed",
+    "terrain": {
+      "beginner": 40,
+      "kids": 50,
+      "english": 70
+    },
+    "description": "World-class powder with excellent family facilities and English-speaking staff throughout.",
+    "fullDescription": "Hakuba Happo-One offers world-class terrain with dedicated family areas. The resort has invested heavily in English-speaking ski schools and family-friendly facilities. Multiple accommodation options range from traditional ryokans to modern hotels with self-catering apartments.",
+    "features": ["english-school", "onsen"],
+    "ageGroups": ["4-8", "9-12"],
+    "budget": 3,
+    "mountainType": "mixed",
+    "lastUpdated": "2025-01-15",
+    "stats": {
+      "distanceFromAirport": "4 hours",
+      "childcareFrom": "3 years",
+      "englishSupport": "Medium",
+      "selfContained": "Yes"
+    },
+    "whatsGreat": [
+      "Excellent terrain variety for all abilities",
+      "Strong English ski school program",
+      "Traditional Japanese village atmosphere",
+      "Good value accommodation options"
+    ],
+    "considerThis": [
+      "Longer transfer from Tokyo airports",
+      "Village spread out - may need transport"
+    ],
+    "quote": "Hakuba offers the best of both worlds - serious terrain for parents and excellent learning areas for kids."
+  },
+  {
+    "slug": "hakuba-valley",
+    "name": "Hakuba Valley",
+    "location": "Nagano",
+    "region": "nagano",
+    "rating": 4.6,
+    "badge": "community",
+    "terrain": {
+      "beginner": 40,
+      "kids": 45,
+      "english": 65
+    },
+    "description": "Multiple resorts in one valley - something for every family member to enjoy.",
+    "fullDescription": "Hakuba Valley encompasses 10 interconnected resorts, offering incredible variety for families with mixed abilities. One lift pass covers all resorts, so advanced skiers can explore while beginners stick to gentler terrain. The valley has a strong international community with good English support.",
+    "features": ["english-school", "onsen"],
+    "ageGroups": ["4-8", "9-12", "13+"],
+    "budget": 3,
+    "mountainType": "mixed",
+    "lastUpdated": "2025-01-15",
+    "stats": {
+      "distanceFromAirport": "4 hours",
+      "childcareFrom": "3 years",
+      "englishSupport": "Medium",
+      "selfContained": "Yes"
+    },
+    "whatsGreat": [
+      "10 resorts on one lift pass",
+      "Something for every ability level",
+      "Strong international community",
+      "Variety of accommodation styles"
+    ],
+    "considerThis": [
+      "Can feel overwhelming with so many options",
+      "Need to plan which resort suits your family"
+    ],
+    "quote": "Perfect for multi-generational trips where everyone has different skiing abilities and interests."
+  },
+  {
+    "slug": "niseko-village",
+    "name": "Niseko Village",
+    "location": "Hokkaido",
+    "region": "hokkaido",
+    "rating": 4.5,
+    "badge": "reviewed",
+    "terrain": {
+      "beginner": 35,
+      "kids": 55,
+      "english": 80
+    },
+    "description": "Perfect powder and excellent kids' facilities make this our top pick for families.",
+    "fullDescription": "Niseko Village combines world-famous powder with a purpose-built village atmosphere. The resort offers excellent kids programs and the village layout means everything is walkable. Strong English support throughout makes navigation easy for international families.",
+    "features": ["english-school", "kids-club"],
+    "ageGroups": ["4-8", "9-12"],
+    "budget": 4,
+    "mountainType": "intermediate",
+    "lastUpdated": "2025-01-15",
+    "stats": {
+      "distanceFromAirport": "2.5 hours",
+      "childcareFrom": "2 years",
+      "englishSupport": "High",
+      "selfContained": "Yes"
+    },
+    "whatsGreat": [
+      "World-class powder snow",
+      "Walkable village design",
+      "Excellent English support",
+      "Premium kids programs"
+    ],
+    "considerThis": [
+      "Premium pricing throughout",
+      "Intermediate terrain may not suit complete beginners"
+    ],
+    "quote": "The go-to choice for families who want reliability, great snow, and don't mind paying for convenience."
+  },
+  {
+    "slug": "myoko-kogen",
+    "name": "Myoko Kogen",
+    "location": "Niigata",
+    "region": "niigata",
+    "rating": 4.4,
+    "badge": "community",
+    "terrain": {
+      "beginner": 45,
+      "kids": 50,
+      "english": 40
+    },
+    "description": "Authentic Japanese ski experience with excellent snow and fewer crowds.",
+    "fullDescription": "Myoko Kogen offers an authentic Japanese skiing experience without the crowds of more famous resorts. The area receives incredible snowfall and maintains a traditional atmosphere. Less English support means more adventure, but also more cultural immersion.",
+    "features": ["onsen", "cultural"],
+    "ageGroups": ["4-8", "9-12"],
+    "budget": 2,
+    "mountainType": "mixed",
+    "lastUpdated": "2025-01-10",
+    "stats": {
+      "distanceFromAirport": "3 hours",
+      "childcareFrom": "4 years",
+      "englishSupport": "Low",
+      "selfContained": "No"
+    },
+    "whatsGreat": [
+      "Incredible snow quality",
+      "Authentic Japanese atmosphere",
+      "Much lower costs than Niseko",
+      "Fewer crowds"
+    ],
+    "considerThis": [
+      "Limited English support",
+      "Fewer dedicated kids facilities",
+      "Requires more self-reliance"
+    ],
+    "quote": "For adventurous families who want authentic Japan and don't mind figuring things out as they go."
+  },
+  {
+    "slug": "nozawa-onsen",
+    "name": "Nozawa Onsen",
+    "location": "Nagano",
+    "region": "nagano",
+    "rating": 4.5,
+    "badge": "reviewed",
+    "terrain": {
+      "beginner": 40,
+      "kids": 45,
+      "english": 50
+    },
+    "description": "Traditional village atmosphere with excellent terrain variety and famous hot springs.",
+    "fullDescription": "Nozawa Onsen is a charming traditional village with 13 free public hot springs and excellent skiing. The village atmosphere is unmatched - narrow streets, traditional buildings, and welcoming locals. Great for families wanting cultural immersion alongside their skiing.",
+    "features": ["onsen", "cultural"],
+    "ageGroups": ["4-8", "9-12", "13+"],
+    "budget": 2,
+    "mountainType": "mixed",
+    "lastUpdated": "2025-01-12",
+    "stats": {
+      "distanceFromAirport": "3.5 hours",
+      "childcareFrom": "3 years",
+      "englishSupport": "Medium",
+      "selfContained": "No"
+    },
+    "whatsGreat": [
+      "13 free public hot springs",
+      "Authentic village atmosphere",
+      "Great terrain variety",
+      "Excellent value for money"
+    ],
+    "considerThis": [
+      "Village can be tricky to navigate",
+      "Steep walks between areas",
+      "Less dedicated kids infrastructure"
+    ],
+    "quote": "The most charming ski village in Japan - perfect for families who value atmosphere and culture."
+  }
+]

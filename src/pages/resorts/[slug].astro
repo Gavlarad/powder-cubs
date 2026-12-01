@@ -1,0 +1,481 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import resorts from '../../data/resorts.json';
+
+export function getStaticPaths() {
+  return resorts.map(resort => ({
+    params: { slug: resort.slug },
+    props: { resort }
+  }));
+}
+
+const { resort } = Astro.props;
+
+const badgeLabels: Record<string, string> = {
+  visited: 'Powder Cubs Visited',
+  reviewed: 'Powder Cubs Reviewed',
+  community: 'Community Reviewed'
+};
+
+const featureLabels: Record<string, string> = {
+  'english-school': 'English Ski School',
+  'kids-club': 'Kids Club',
+  'onsen': 'Onsen',
+  'cultural': 'Cultural Immersion'
+};
+
+const ageLabels: Record<string, string> = {
+  '0-3': 'Ages 0-3',
+  '4-8': 'Ages 4-8',
+  '9-12': 'Ages 9-12',
+  '13+': 'Ages 13+'
+};
+---
+
+<Layout title={`${resort.name} | Family Ski Guide | Powder Cubs`} description={resort.description}>
+  <article class="resort-detail">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-image">
+        <div class="hero-placeholder"></div>
+      </div>
+      <div class="hero-overlay">
+        <span class={`badge ${resort.badge}`}>
+          {resort.badge === 'visited' && '✓ '}
+          {badgeLabels[resort.badge]}
+        </span>
+      </div>
+    </section>
+
+    <!-- Content -->
+    <div class="content-container">
+      <!-- Header -->
+      <header class="resort-header">
+        <div class="header-main">
+          <h1>{resort.name}</h1>
+          <p class="location">{resort.location}</p>
+        </div>
+        <div class="header-rating">
+          <div class="stars">{'★'.repeat(Math.floor(resort.rating))}</div>
+          <span class="rating-value">({resort.rating})</span>
+        </div>
+      </header>
+
+      <!-- Quick Stats -->
+      <section class="quick-stats">
+        <div class="stat">
+          <span class="stat-label">Distance from airport</span>
+          <span class="stat-value">{resort.stats?.distanceFromAirport || 'N/A'}</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Childcare from</span>
+          <span class="stat-value">{resort.stats?.childcareFrom || 'N/A'}</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">English support</span>
+          <span class="stat-value">{resort.stats?.englishSupport || 'N/A'}</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Self contained options</span>
+          <span class="stat-value">{resort.stats?.selfContained || 'N/A'}</span>
+        </div>
+      </section>
+
+      <!-- Terrain Stats -->
+      <section class="terrain-stats">
+        <div class="terrain-bar">
+          <div class="terrain-fill" style={`width: ${resort.terrain.beginner}%`}></div>
+          <span class="terrain-label">{resort.terrain.beginner}% Beginner</span>
+        </div>
+        <div class="terrain-bar">
+          <div class="terrain-fill kids" style={`width: ${resort.terrain.kids}%`}></div>
+          <span class="terrain-label">{resort.terrain.kids}% Kids Programs</span>
+        </div>
+        <div class="terrain-bar">
+          <div class="terrain-fill english" style={`width: ${resort.terrain.english}%`}></div>
+          <span class="terrain-label">{resort.terrain.english}% Full English</span>
+        </div>
+      </section>
+
+      <!-- Description -->
+      <section class="description">
+        <p>{resort.fullDescription || resort.description}</p>
+      </section>
+
+      <!-- Pros and Cons -->
+      <section class="pros-cons">
+        <div class="pros">
+          <h2>What's great</h2>
+          <ul>
+            {resort.whatsGreat?.map((item: string) => (
+              <li><span class="check">✓</span> {item}</li>
+            ))}
+          </ul>
+        </div>
+        <div class="cons">
+          <h2>Consider this</h2>
+          <ul>
+            {resort.considerThis?.map((item: string) => (
+              <li><span class="dot">•</span> {item}</li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <!-- Quote -->
+      {resort.quote && (
+        <blockquote class="resort-quote">
+          <p>"{resort.quote}"</p>
+        </blockquote>
+      )}
+
+      <!-- Tags -->
+      <section class="tags-section">
+        <div class="tags">
+          {resort.ageGroups?.map((age: string) => (
+            <span class="tag age">{ageLabels[age]}</span>
+          ))}
+          {resort.features?.map((feature: string) => (
+            <span class="tag feature">{featureLabels[feature]}</span>
+          ))}
+        </div>
+      </section>
+
+      <!-- CTA -->
+      <section class="cta-section">
+        <a href="/resorts" class="btn btn-outline">← Back to all resorts</a>
+      </section>
+
+      <!-- Last Updated -->
+      <footer class="resort-footer">
+        <p>Last updated: {new Date(resort.lastUpdated).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</p>
+      </footer>
+    </div>
+  </article>
+</Layout>
+
+<style>
+  .resort-detail {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  /* Hero */
+  .hero {
+    position: relative;
+    height: 360px;
+    margin-bottom: var(--space-8);
+  }
+
+  .hero-image {
+    width: 100%;
+    height: 100%;
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+  }
+
+  .hero-placeholder {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, var(--sky) 0%, var(--sky-dark) 100%);
+  }
+
+  .hero-overlay {
+    position: absolute;
+    top: var(--space-4);
+    left: var(--space-4);
+  }
+
+  .badge {
+    display: inline-block;
+    font-size: var(--text-sm);
+    font-weight: 500;
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-md);
+  }
+
+  .badge.visited {
+    background: var(--navy);
+    color: var(--white);
+  }
+
+  .badge.reviewed {
+    background: var(--coral);
+    color: var(--white);
+  }
+
+  .badge.community {
+    background: var(--white);
+    color: var(--navy);
+    border: 1px solid var(--gray-200);
+  }
+
+  /* Content Container */
+  .content-container {
+    padding: 0 var(--space-6);
+  }
+
+  /* Header */
+  .resort-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: var(--space-6);
+    padding-bottom: var(--space-6);
+    border-bottom: 1px solid var(--gray-100);
+  }
+
+  .resort-header h1 {
+    font-size: var(--text-3xl);
+    margin-bottom: var(--space-1);
+  }
+
+  .location {
+    font-size: var(--text-base);
+    color: var(--gray-500);
+    margin: 0;
+  }
+
+  .header-rating {
+    text-align: right;
+  }
+
+  .stars {
+    color: var(--coral);
+    font-size: var(--text-xl);
+  }
+
+  .rating-value {
+    font-size: var(--text-sm);
+    color: var(--gray-500);
+  }
+
+  /* Quick Stats */
+  .quick-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-4);
+    margin-bottom: var(--space-8);
+    padding: var(--space-6);
+    background: var(--gray-50);
+    border-radius: var(--radius-lg);
+  }
+
+  .stat {
+    text-align: center;
+  }
+
+  .stat-label {
+    display: block;
+    font-size: var(--text-xs);
+    color: var(--gray-500);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    margin-bottom: var(--space-1);
+  }
+
+  .stat-value {
+    font-size: var(--text-lg);
+    font-weight: 600;
+    color: var(--navy);
+  }
+
+  /* Terrain Stats */
+  .terrain-stats {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    margin-bottom: var(--space-8);
+  }
+
+  .terrain-bar {
+    position: relative;
+    height: 32px;
+    background: var(--gray-100);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+  }
+
+  .terrain-fill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    background: var(--navy);
+    border-radius: var(--radius-md);
+  }
+
+  .terrain-fill.kids {
+    background: var(--coral);
+  }
+
+  .terrain-fill.english {
+    background: var(--teal, #4A9B9B);
+  }
+
+  .terrain-label {
+    position: absolute;
+    top: 50%;
+    left: var(--space-3);
+    transform: translateY(-50%);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--white);
+    z-index: 1;
+  }
+
+  /* Description */
+  .description {
+    margin-bottom: var(--space-8);
+  }
+
+  .description p {
+    font-size: var(--text-lg);
+    line-height: 1.8;
+    color: var(--gray-700);
+  }
+
+  /* Pros and Cons */
+  .pros-cons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-8);
+    margin-bottom: var(--space-8);
+  }
+
+  .pros h2,
+  .cons h2 {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: var(--space-4);
+  }
+
+  .pros h2 {
+    color: #22863a;
+  }
+
+  .cons h2 {
+    color: var(--coral);
+  }
+
+  .pros ul,
+  .cons ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .pros li,
+  .cons li {
+    display: flex;
+    gap: var(--space-2);
+    font-size: var(--text-sm);
+    color: var(--gray-700);
+    margin-bottom: var(--space-2);
+    line-height: 1.5;
+  }
+
+  .check {
+    color: #22863a;
+    font-weight: 600;
+  }
+
+  .dot {
+    color: var(--coral);
+  }
+
+  /* Quote */
+  .resort-quote {
+    background: var(--sky);
+    padding: var(--space-6);
+    border-radius: var(--radius-lg);
+    border-left: 4px solid var(--coral);
+    margin-bottom: var(--space-8);
+  }
+
+  .resort-quote p {
+    font-size: var(--text-lg);
+    font-style: italic;
+    color: var(--navy);
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  /* Tags */
+  .tags-section {
+    margin-bottom: var(--space-8);
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .tag {
+    font-size: var(--text-sm);
+    font-weight: 500;
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-full);
+  }
+
+  .tag.age {
+    background: var(--sky);
+    color: var(--navy);
+  }
+
+  .tag.feature {
+    background: var(--coral);
+    color: var(--white);
+  }
+
+  /* CTA */
+  .cta-section {
+    margin-bottom: var(--space-8);
+  }
+
+  /* Footer */
+  .resort-footer {
+    padding-top: var(--space-6);
+    border-top: 1px solid var(--gray-100);
+  }
+
+  .resort-footer p {
+    font-size: var(--text-sm);
+    color: var(--gray-400);
+    margin: 0;
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .hero {
+      height: 240px;
+      margin-left: calc(-1 * var(--space-6));
+      margin-right: calc(-1 * var(--space-6));
+      border-radius: 0;
+    }
+
+    .hero-image {
+      border-radius: 0;
+    }
+
+    .resort-header {
+      flex-direction: column;
+      gap: var(--space-4);
+    }
+
+    .header-rating {
+      text-align: left;
+    }
+
+    .quick-stats {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .pros-cons {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

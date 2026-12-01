@@ -1,0 +1,654 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import resorts from '../../data/resorts.json';
+
+const badgeLabels: Record<string, string> = {
+  visited: 'Powder Cubs Visited',
+  reviewed: 'Powder Cubs Reviewed',
+  community: 'Community Reviewed'
+};
+
+const featureLabels: Record<string, string> = {
+  'english-school': 'English School',
+  'kids-club': 'Kids Club',
+  'onsen': 'Onsen',
+  'cultural': 'Cultural Immersion'
+};
+
+const ageLabels: Record<string, string> = {
+  '0-3': 'Ages 0-3',
+  '4-8': 'Ages 4-8',
+  '9-12': 'Ages 9-12',
+  '13+': 'Ages 13+'
+};
+---
+
+<Layout title="Explore Japan's Family-Friendly Ski Resorts | Powder Cubs">
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-bg">
+      <img src="/images/heroes/resorts.png" alt="" />
+    </div>
+    <div class="hero-content">
+      <h1>Explore Japan's Family-Friendly Ski Resorts</h1>
+      <p>Everything you need to know about Japanese resorts for kids.</p>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <section class="resorts-section">
+    <div class="resorts-container">
+      <!-- Sidebar Filters -->
+      <aside class="filters">
+        <div class="filters-header">
+          <h2><span class="filter-icon">▼</span> Filters</h2>
+          <button class="clear-btn">Clear All</button>
+        </div>
+
+        <!-- Quick Filters -->
+        <div class="filter-group">
+          <h3>Quick Filters</h3>
+          <label class="checkbox">
+            <input type="checkbox" data-filter="badge" value="visited" />
+            <span>Powder Cubs Visited</span>
+          </label>
+          <label class="checkbox">
+            <input type="checkbox" data-filter="badge" value="reviewed" />
+            <span>Powder Cubs Reviewed</span>
+          </label>
+          <label class="checkbox">
+            <input type="checkbox" data-filter="badge" value="community" />
+            <span>Community Reviewed</span>
+          </label>
+        </div>
+
+        <!-- Family Needs -->
+        <div class="filter-group">
+          <h3>Family Needs</h3>
+          <label class="checkbox">
+            <input type="checkbox" data-filter="age" value="0-3" />
+            <span>Baby/Toddler Friendly (0-3)</span>
+          </label>
+          <label class="checkbox">
+            <input type="checkbox" data-filter="age" value="4-8" />
+            <span>Young Kids (4-8)</span>
+          </label>
+          <label class="checkbox">
+            <input type="checkbox" data-filter="age" value="9-12" />
+            <span>Tweens (9-12)</span>
+          </label>
+          <label class="checkbox">
+            <input type="checkbox" data-filter="age" value="13+" />
+            <span>Teenagers (13+)</span>
+          </label>
+        </div>
+
+        <!-- Budget -->
+        <div class="filter-group">
+          <h3>Budget</h3>
+          <label class="checkbox">
+            <input type="checkbox" data-filter="budget" value="1" />
+            <span>$</span>
+          </label>
+          <label class="checkbox">
+            <input type="checkbox" data-filter="budget" value="2" />
+            <span>$$</span>
+          </label>
+          <label class="checkbox">
+            <input type="checkbox" data-filter="budget" value="3" />
+            <span>$$$</span>
+          </label>
+          <label class="checkbox">
+            <input type="checkbox" data-filter="budget" value="4" />
+            <span>$$$$</span>
+          </label>
+        </div>
+
+        <!-- Mountain Type -->
+        <div class="filter-group">
+          <h3>Mountain Type</h3>
+          <label class="checkbox">
+            <input type="checkbox" data-filter="mountain" value="beginner" />
+            <span>Beginner Focused</span>
+          </label>
+          <label class="checkbox">
+            <input type="checkbox" data-filter="mountain" value="intermediate" />
+            <span>Intermediate Focused</span>
+          </label>
+          <label class="checkbox">
+            <input type="checkbox" data-filter="mountain" value="advanced" />
+            <span>Advanced Terrain</span>
+          </label>
+          <label class="checkbox">
+            <input type="checkbox" data-filter="mountain" value="mixed" />
+            <span>Mixed Abilities</span>
+          </label>
+        </div>
+
+        <!-- Special Features -->
+        <div class="filter-group">
+          <h3>Special Features</h3>
+          <label class="checkbox">
+            <input type="checkbox" data-filter="feature" value="english-school" />
+            <span>English Ski School</span>
+          </label>
+          <label class="checkbox">
+            <input type="checkbox" data-filter="feature" value="kids-club" />
+            <span>Kids Club Available</span>
+          </label>
+          <label class="checkbox">
+            <input type="checkbox" data-filter="feature" value="onsen" />
+            <span>Onsen at Resort</span>
+          </label>
+          <label class="checkbox">
+            <input type="checkbox" data-filter="feature" value="cultural" />
+            <span>Cultural Immersion</span>
+          </label>
+        </div>
+
+        <!-- Region -->
+        <div class="filter-group">
+          <h3>Region</h3>
+          <label class="checkbox">
+            <input type="checkbox" data-filter="region" value="hokkaido" />
+            <span>Hokkaido</span>
+          </label>
+          <label class="checkbox">
+            <input type="checkbox" data-filter="region" value="nagano" />
+            <span>Honshu - Nagano</span>
+          </label>
+          <label class="checkbox">
+            <input type="checkbox" data-filter="region" value="niigata" />
+            <span>Honshu - Niigata</span>
+          </label>
+        </div>
+      </aside>
+
+      <!-- Results -->
+      <div class="results">
+        <div class="results-header">
+          <span class="results-count">Showing <strong>{resorts.length} resorts</strong></span>
+          <select class="sort-select">
+            <option>Most Family-Friendly</option>
+            <option>Highest Rated</option>
+            <option>Recently Updated</option>
+          </select>
+        </div>
+
+        <div class="resort-grid" id="resort-grid">
+          {resorts.map(resort => (
+            <a href={`/resorts/${resort.slug}`} class="resort-card"
+               data-badge={resort.badge}
+               data-ages={resort.ageGroups.join(',')}
+               data-budget={resort.budget}
+               data-mountain={resort.mountainType}
+               data-features={resort.features.join(',')}
+               data-region={resort.region}>
+              <div class="resort-image">
+                <div class="resort-image-placeholder"></div>
+                <span class={`resort-badge ${resort.badge}`}>
+                  {resort.badge === 'visited' && '✓ '}
+                  {badgeLabels[resort.badge]}
+                </span>
+              </div>
+              <div class="resort-content">
+                <h3>{resort.name}</h3>
+                <p class="resort-location">{resort.location}</p>
+                <div class="resort-rating">
+                  {'★'.repeat(Math.floor(resort.rating))}
+                  <span>({resort.rating})</span>
+                </div>
+                <div class="terrain-bars">
+                  <div class="terrain-item">
+                    <span class="terrain-value">{resort.terrain.beginner}%</span>
+                    <span class="terrain-label">Beginner</span>
+                  </div>
+                  <div class="terrain-item">
+                    <span class="terrain-value">{resort.terrain.kids}%</span>
+                    <span class="terrain-label">Kids Programs</span>
+                  </div>
+                  <div class="terrain-item">
+                    <span class="terrain-value">{resort.terrain.english}%</span>
+                    <span class="terrain-label">Full English</span>
+                  </div>
+                </div>
+                <p class="resort-description">{resort.description}</p>
+                <div class="resort-tags">
+                  {resort.ageGroups.slice(0, 2).map(age => (
+                    <span class="tag">{ageLabels[age]}</span>
+                  ))}
+                  {resort.features.slice(0, 2).map(feature => (
+                    <span class="tag">{featureLabels[feature]}</span>
+                  ))}
+                </div>
+                <p class="resort-updated">Last updated: {new Date(resort.lastUpdated).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</p>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  // Client-side filtering
+  const checkboxes = document.querySelectorAll('.filters input[type="checkbox"]');
+  const resortCards = document.querySelectorAll('.resort-card');
+  const clearBtn = document.querySelector('.clear-btn');
+  const resultsCount = document.querySelector('.results-count strong');
+
+  function applyFilters() {
+    const activeFilters: Record<string, string[]> = {
+      badge: [],
+      age: [],
+      budget: [],
+      mountain: [],
+      feature: [],
+      region: []
+    };
+
+    checkboxes.forEach(cb => {
+      const checkbox = cb as HTMLInputElement;
+      if (checkbox.checked) {
+        const filterType = checkbox.dataset.filter!;
+        activeFilters[filterType].push(checkbox.value);
+      }
+    });
+
+    let visibleCount = 0;
+
+    resortCards.forEach(card => {
+      const cardEl = card as HTMLElement;
+      let show = true;
+
+      // Check each filter type
+      if (activeFilters.badge.length > 0) {
+        if (!activeFilters.badge.includes(cardEl.dataset.badge!)) {
+          show = false;
+        }
+      }
+
+      if (activeFilters.age.length > 0 && show) {
+        const cardAges = cardEl.dataset.ages!.split(',');
+        if (!activeFilters.age.some(age => cardAges.includes(age))) {
+          show = false;
+        }
+      }
+
+      if (activeFilters.budget.length > 0 && show) {
+        if (!activeFilters.budget.includes(cardEl.dataset.budget!)) {
+          show = false;
+        }
+      }
+
+      if (activeFilters.mountain.length > 0 && show) {
+        if (!activeFilters.mountain.includes(cardEl.dataset.mountain!)) {
+          show = false;
+        }
+      }
+
+      if (activeFilters.feature.length > 0 && show) {
+        const cardFeatures = cardEl.dataset.features!.split(',');
+        if (!activeFilters.feature.some(f => cardFeatures.includes(f))) {
+          show = false;
+        }
+      }
+
+      if (activeFilters.region.length > 0 && show) {
+        if (!activeFilters.region.includes(cardEl.dataset.region!)) {
+          show = false;
+        }
+      }
+
+      cardEl.style.display = show ? '' : 'none';
+      if (show) visibleCount++;
+    });
+
+    if (resultsCount) {
+      resultsCount.textContent = `${visibleCount} resorts`;
+    }
+  }
+
+  checkboxes.forEach(cb => {
+    cb.addEventListener('change', applyFilters);
+  });
+
+  clearBtn?.addEventListener('click', () => {
+    checkboxes.forEach(cb => {
+      (cb as HTMLInputElement).checked = false;
+    });
+    applyFilters();
+  });
+</script>
+
+<style>
+  /* Hero */
+  .hero {
+    position: relative;
+    min-height: 280px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+
+  .hero-bg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.5;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: var(--space-8);
+  }
+
+  .hero h1 {
+    font-size: var(--text-4xl);
+    margin-bottom: var(--space-2);
+  }
+
+  .hero p {
+    color: var(--gray-600);
+    margin: 0;
+  }
+
+  /* Main Section */
+  .resorts-section {
+    padding: var(--space-8) 0 var(--space-16);
+  }
+
+  .resorts-container {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 var(--space-6);
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: var(--space-8);
+    align-items: start;
+  }
+
+  /* Filters */
+  .filters {
+    position: sticky;
+    top: calc(var(--header-height) + var(--space-4));
+    height: fit-content;
+  }
+
+  .filters-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 40px;
+    margin-bottom: var(--space-4);
+  }
+
+  .filters-header h2 {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin: 0;
+  }
+
+  .filter-icon {
+    color: var(--coral);
+    font-size: var(--text-sm);
+  }
+
+  .clear-btn {
+    background: none;
+    border: none;
+    color: var(--coral);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  .clear-btn:hover {
+    text-decoration: underline;
+  }
+
+  .filter-group {
+    margin-bottom: var(--space-5);
+  }
+
+  .filter-group:first-of-type {
+    border-top: 1px solid var(--gray-200);
+    padding-top: var(--space-4);
+  }
+
+  .filter-group h3 {
+    font-size: var(--text-xs);
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: var(--space-3);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+
+  .checkbox {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-bottom: var(--space-2);
+    cursor: pointer;
+    font-size: var(--text-sm);
+    color: var(--gray-600);
+  }
+
+  .checkbox:hover {
+    color: var(--navy);
+  }
+
+  .checkbox input {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--coral);
+    cursor: pointer;
+  }
+
+  /* Results */
+  .results-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 40px;
+    margin-bottom: var(--space-4);
+  }
+
+  .results-count {
+    font-size: var(--text-sm);
+    color: var(--gray-600);
+  }
+
+  .sort-select {
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-md);
+    font-size: var(--text-sm);
+    color: var(--gray-700);
+    background: var(--white);
+  }
+
+  /* Resort Grid */
+  .resort-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-6);
+    border-top: 1px solid var(--gray-200);
+    padding-top: var(--space-6);
+  }
+
+  .resort-card {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .resort-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .resort-image {
+    position: relative;
+    height: 160px;
+    background: var(--sky);
+  }
+
+  .resort-image-placeholder {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, var(--sky) 0%, var(--sky-dark) 100%);
+  }
+
+  .resort-badge {
+    position: absolute;
+    top: var(--space-3);
+    left: var(--space-3);
+    font-size: var(--text-xs);
+    font-weight: 500;
+    padding: var(--space-1) var(--space-2);
+    border-radius: var(--radius-sm);
+  }
+
+  .resort-badge.visited {
+    background: var(--navy);
+    color: var(--white);
+  }
+
+  .resort-badge.reviewed {
+    background: var(--coral);
+    color: var(--white);
+  }
+
+  .resort-badge.community {
+    background: var(--white);
+    color: var(--navy);
+    border: 1px solid var(--gray-200);
+  }
+
+  .resort-content {
+    padding: var(--space-4);
+  }
+
+  .resort-content h3 {
+    font-size: var(--text-lg);
+    margin-bottom: var(--space-1);
+  }
+
+  .resort-location {
+    font-size: var(--text-sm);
+    color: var(--gray-500);
+    margin-bottom: var(--space-2);
+  }
+
+  .resort-rating {
+    color: var(--coral);
+    font-size: var(--text-sm);
+    margin-bottom: var(--space-3);
+  }
+
+  .resort-rating span {
+    color: var(--gray-500);
+    margin-left: var(--space-1);
+  }
+
+  .terrain-bars {
+    display: flex;
+    gap: var(--space-3);
+    margin-bottom: var(--space-3);
+    padding: var(--space-2) 0;
+    border-top: 1px solid var(--gray-100);
+    border-bottom: 1px solid var(--gray-100);
+  }
+
+  .terrain-item {
+    flex: 1;
+    text-align: center;
+  }
+
+  .terrain-value {
+    display: block;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--navy);
+  }
+
+  .terrain-label {
+    font-size: 10px;
+    color: var(--gray-500);
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+  }
+
+  .resort-description {
+    font-size: var(--text-sm);
+    color: var(--gray-600);
+    line-height: 1.5;
+    margin-bottom: var(--space-3);
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .resort-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1);
+    margin-bottom: var(--space-3);
+  }
+
+  .tag {
+    font-size: 10px;
+    font-weight: 500;
+    padding: var(--space-1) var(--space-2);
+    background: var(--sky);
+    color: var(--navy);
+    border-radius: var(--radius-sm);
+  }
+
+  .resort-updated {
+    font-size: var(--text-xs);
+    color: var(--gray-400);
+    margin: 0;
+  }
+
+  /* Responsive */
+  @media (max-width: 1024px) {
+    .resort-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 768px) {
+    .resorts-container {
+      grid-template-columns: 1fr;
+    }
+
+    .filters {
+      position: static;
+      max-height: none;
+    }
+
+    .resort-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
